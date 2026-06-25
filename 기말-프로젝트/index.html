@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ninja School</title>
+  <link rel="icon" type="image/png" href="imgs/닌자파비콘.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="lobbyBgm" src="bgms/로비화면bgm.mp3" loop></audio>
+  <audio id="hitSound" src="bgms/표창소리.mp3"></audio>
+  <audio id="slashSound" src="bgms/칼소리.mp3"></audio>
+
+  <main class="lobby screen active" id="lobbyScreen">
+    <img class="shuriken shuriken-left" src="imgs/표창1.png" alt="표창" />
+    <img class="shuriken shuriken-right" src="imgs/표창1.png" alt="표창" />
+
+    <section class="content">
+      <div class="title-box">
+        <p class="sub-title">반응 속도와 순발력 테스트</p>
+        <h1>Ninja School</h1>
+        <h2>닌자의 자질을 보여라!</h2>
+      </div>
+
+      <nav class="menu">
+        <button type="button" id="startButton">게임시작</button>
+        <button type="button" id="howToButton">게임방법</button>
+        <button type="button" id="gameSelectButton">게임선택</button>
+        <button type="button" id="musicButton">노래재생</button>
+      </nav>
+    </section>
+
+    <img class="ninja" src="imgs/닌자1.png" alt="닌자" />
+  </main>
+
+  <main class="reaction-game screen" id="reactionScreen">
+    <section class="game-panel">
+      <p class="game-label">1교시</p>
+      <h2>반응속도 시험</h2>
+      <p class="game-message" id="reactionMessage">
+        닌자가 나타나는 순간 클릭하거나 스페이스바를 누르세요.
+      </p>
+
+      <div class="reaction-stage" id="reactionStage">
+        <img class="reaction-ninja" id="reactionNinja" src="imgs/반응속도게임 닌자.png" alt="클릭할 닌자" />
+      </div>
+
+      <div class="game-info">
+        <p>반응시간 <strong id="reactionTime">-</strong></p>
+        <p>점수 <strong id="reactionScore">-</strong></p>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" id="reactionRetryButton">다시하기</button>
+        <button type="button" id="nextCatchButton">다음시험</button>
+        <button type="button" id="backToLobbyButton">로비로</button>
+      </div>
+    </section>
+  </main>
+
+  <main class="catch-game screen" id="catchScreen">
+    <section class="game-panel catch-panel">
+      <p class="game-label">2교시</p>
+      <h2>닌자잡기 시험</h2>
+      <p class="game-message" id="catchMessage">
+        20초 동안 나타나는 적 닌자를 최대한 많이 클릭하세요.
+      </p>
+
+      <div class="catch-hud">
+        <p>남은시간 <strong id="catchTime">20</strong></p>
+        <p>잡은 닌자 <strong id="catchCount">0</strong></p>
+        <p>점수 <strong id="catchScore">0</strong></p>
+      </div>
+
+      <div class="catch-stage" id="catchStage">
+        <img class="catch-ninja" id="catchNinja" src="imgs/닌자잡기게임_닌자.png" alt="잡아야 할 적 닌자" />
+      </div>
+
+      <div class="game-actions">
+        <button type="button" id="catchRetryButton">다시하기</button>
+        <button type="button" id="nextJumpButton">다음시험</button>
+        <button type="button" id="catchBackButton">로비로</button>
+      </div>
+    </section>
+  </main>
+
+  <main class="jump-game screen" id="jumpScreen">
+    <section class="game-panel jump-panel">
+      <p class="game-label">3교시</p>
+      <h2>쿠나이 피하기 시험</h2>
+      <p class="game-message" id="jumpMessage">
+        스페이스바 또는 클릭으로 점프해서 쿠나이를 피하세요.
+      </p>
+
+      <div class="jump-hud">
+        <p>생존시간 <strong id="jumpTime">0.0</strong></p>
+        <p>점수 <strong id="jumpScore">0</strong></p>
+      </div>
+
+      <div class="jump-stage" id="jumpStage">
+        <img class="runner-ninja" id="runnerNinja" src="imgs/달리는 닌자.png" alt="달리는 닌자" />
+        <img class="kunai" id="kunai" src="imgs/쿠나이.png" alt="피해야 할 쿠나이" />
+      </div>
+
+      <div class="game-actions">
+        <button type="button" id="jumpStartButton">시작</button>
+        <button type="button" id="jumpRetryButton">다시하기</button>
+        <button type="button" id="jumpBackButton">로비로</button>
+      </div>
+    </section>
+  </main>
+
+  <main class="result-screen screen" id="resultScreen">
+    <section class="result-panel">
+      <p class="game-label">최종 결과</p>
+      <h2>닌자 등급 판정</h2>
+
+      <div class="rank-badge" id="finalRank">D</div>
+      <p class="result-message" id="resultMessage">수련 결과를 확인하세요.</p>
+
+      <div class="score-board">
+        <p>반응속도 시험 <strong id="finalReactionScore">0점</strong></p>
+        <p>닌자잡기 시험 <strong id="finalCatchScore">0점</strong></p>
+        <p>쿠나이 피하기 시험 <strong id="finalJumpScore">0점</strong></p>
+        <p class="total-score">총점 <strong id="finalTotalScore">0점</strong></p>
+      </div>
+
+      <div class="rank-table">
+        <span>S 260점 이상</span>
+        <span>A 220점 이상</span>
+        <span>B 170점 이상</span>
+        <span>C 120점 이상</span>
+        <span>D 120점 미만</span>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" id="resultLobbyButton">로비로</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="howToModal" aria-hidden="true">
+    <section class="how-to-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+      <button type="button" class="modal-close" id="howToCloseButton" aria-label="게임방법 닫기">X</button>
+      <h2 id="howToTitle">게임방법</h2>
+
+      <div class="how-to-list">
+        <article>
+          <h3>1교시 반응속도 시험</h3>
+          <p>닌자가 나타나는 순간 마우스로 클릭하거나 스페이스바를 누르세요. 빠를수록 높은 점수를 얻습니다.</p>
+        </article>
+
+        <article>
+          <h3>2교시 닌자잡기 시험</h3>
+          <p>20초 동안 랜덤 위치에 나타나는 적 닌자를 클릭하세요. 잡은 닌자 수가 많을수록 점수가 올라갑니다.</p>
+        </article>
+
+        <article>
+          <h3>3교시 쿠나이 피하기 시험</h3>
+          <p>스페이스바 또는 클릭으로 점프해서 점점 빨라지는 쿠나이를 피하세요. 오래 버틸수록 점수가 계속 올라갑니다.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="gameSelectModal" aria-hidden="true">
+    <section class="how-to-modal game-select-modal" role="dialog" aria-modal="true" aria-labelledby="gameSelectTitle">
+      <button type="button" class="modal-close" id="gameSelectCloseButton" aria-label="게임선택 닫기">X</button>
+      <h2 id="gameSelectTitle">게임선택</h2>
+
+      <div class="game-select-list">
+        <article>
+          <h3>반응속도 시험</h3>
+          <p>닌자가 나타나는 순간 클릭하거나 스페이스바를 눌러 반응속도를 측정합니다.</p>
+          <button type="button" class="select-play-button" data-game="reaction">플레이하기</button>
+        </article>
+
+        <article>
+          <h3>닌자잡기 시험</h3>
+          <p>20초 동안 랜덤 위치에 나타나는 적 닌자를 클릭해 최대한 많이 잡습니다.</p>
+          <button type="button" class="select-play-button" data-game="catch">플레이하기</button>
+        </article>
+
+        <article>
+          <h3>쿠나이 피하기 시험</h3>
+          <p>점프로 점점 빨라지는 쿠나이를 피하며 오래 살아남아 점수를 올립니다.</p>
+          <button type="button" class="select-play-button" data-game="jump">플레이하기</button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
